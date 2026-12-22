@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070E1A">
+<meta name="description" content="Network Design and Security — two-day course, 23–24 December, 9 topics, 45-question bank, final exam and certificate. Instructor Akram Ashraf.">
+<title>Network Design and Security — Course, Quiz and Certificate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070E1A'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg1:#070E1A;--bg2:#0E1A2E;--ink:#F2F7FF;--muted:#93A6C0;--dim:#6C809B;
+  --cyan:#38BDF8;--cyan-soft:rgba(56,189,248,.12);--line:rgba(56,189,248,.20);
+  --card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;
+  --r:16px;
+}
+html,body{margin:0;padding:0}
+body{
+  background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,#060C16 100%);
+  background-attachment:fixed;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;
+  min-height:100vh;padding-bottom:86px;
+}
+img{max-width:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+p{margin:0 0 12px}
+a{color:var(--cyan)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:rgba(7,14,26,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand .mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--cyan-soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan)}
+.brand .mark svg{width:18px;height:18px}
+.brand>span:last-child{min-width:0;flex:1;overflow:hidden}
+.brand b{display:block;font-size:14px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span span{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--cyan);background:var(--cyan-soft);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 24px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+h1.hero{font-size:clamp(30px,7.6vw,58px);font-weight:800;margin-bottom:14px}
+h1.hero em{font-style:normal;color:var(--cyan)}
+.lede{color:var(--muted);font-size:clamp(15px,3.6vw,19px);max-width:46ch;margin-bottom:20px}
+
+/* meta row */
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.meta .m{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 12px;font-size:13px;color:#D7E3F4}
+.meta .m svg{width:15px;height:15px;color:var(--cyan);flex:0 0 15px}
+.meta .m b{font-weight:600}
+
+/* section head */
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.shead h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.shead span{font-size:12px;color:var(--dim)}
+
+/* ---------- 3x3 topic grid ---------- */
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{
+  display:flex;align-items:center;gap:9px;text-align:left;min-width:0;
+  background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;
+  padding:11px 9px;min-height:64px;transition:border-color .15s,background .15s,transform .1s;
+}
+.tile:active{transform:scale(.985)}
+.tile .ic{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:rgba(56,189,248,.16);display:grid;place-items:center;color:var(--cyan)}
+.tile .ic svg{width:15px;height:15px}
+.tile .tx{font-size:clamp(10.5px,2.9vw,13px);font-weight:600;line-height:1.25;letter-spacing:-.01em;min-width:0;overflow-wrap:break-word}
+.tile.done{border-color:rgba(52,211,153,.4)}
+.tile.done .ic{background:rgba(52,211,153,.16);color:var(--ok)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 20px;border-radius:14px;font-size:15px;font-weight:700;letter-spacing:-.01em;
+  background:var(--cyan);color:#04121F;min-height:50px;transition:transform .1s,opacity .15s;
+}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.soft{background:var(--card2);border:1px solid rgba(255,255,255,.08);color:var(--ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn svg{width:17px;height:17px;flex:0 0 17px}
+.mode-card .go svg{width:18px;height:18px}
+.lesson-row .mid{min-width:0}
+
+/* ---------- progress card ---------- */
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px}
+.pbar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 6px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#0EA5E9,var(--cyan));border-radius:99px;transition:width .4s}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:11px 12px}
+.stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.03em}
+
+/* ---------- lessons list ---------- */
+.lesson-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;
+  padding:14px;margin-bottom:9px;
+}
+.lesson-row .n{width:30px;flex:0 0 30px;font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.04em}
+.lesson-row .mid{flex:1;min-width:0}
+.lesson-row .mid b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.lesson-row .mid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-row .dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);flex:0 0 8px}
+.lesson-row.done .dot{background:var(--ok)}
+
+/* ---------- lesson detail ---------- */
+.lesson-head{margin-bottom:18px}
+.lesson-head .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.lesson-head h1{font-size:clamp(26px,6.4vw,40px);font-weight:800;margin-bottom:10px}
+.lesson-head p{color:var(--muted);font-size:15.5px}
+.sec{margin-bottom:20px}
+.sec h3{font-size:16.5px;font-weight:700;margin-bottom:6px;display:flex;gap:9px;align-items:baseline}
+.sec h3::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--cyan);flex:0 0 5px;transform:translateY(-3px)}
+.sec p{color:#D4DFEE;font-size:15px;line-height:1.68;margin:0 0 9px}
+.kp{background:rgba(56,189,248,.07);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
+.kp h4{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.kp ul{margin:0;padding-left:18px}
+.kp li{font-size:14.5px;color:#DCE7F6;margin-bottom:5px}
+.real{background:rgba(255,255,255,.04);border-left:2px solid var(--cyan);border-radius:0 12px 12px 0;padding:12px 14px;margin:16px 0}
+.real h4{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.real p{margin:0;font-size:14.5px;color:#D4DFEE}
+.terms{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.terms span{font-size:12px;color:#CFE0F5;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:5px 9px}
+
+/* ---------- quiz ---------- */
+.mode-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:15px;margin-bottom:9px}
+.mode-card .ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--cyan-soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan)}
+.mode-card .ic svg{width:19px;height:19px}
+.mode-card .mid{flex:1;min-width:0}
+.mode-card .mid b{display:block;font-size:15px;font-weight:700}
+.mode-card .mid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.mode-card .go{color:var(--cyan);font-size:20px;line-height:1}
+
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qbar .track{flex:1;height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.qbar .track i{display:block;height:100%;background:var(--cyan);border-radius:99px;transition:width .3s}
+.qbar .cnt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qtag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.qtext{font-size:clamp(18px,4.6vw,23px);font-weight:700;line-height:1.35;letter-spacing:-.015em;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:13px;
+  padding:14px;font-size:15px;line-height:1.45;transition:border-color .12s,background .12s;
+}
+.opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:7px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted)}
+.opt.sel{border-color:var(--cyan);background:rgba(56,189,248,.10)}
+.opt.sel .k{background:var(--cyan);color:#04121F}
+.opt.right{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.10)}
+.opt.right .k{background:var(--ok);color:#04121F}
+.opt.wrong{border-color:rgba(251,113,133,.65);background:rgba(251,113,133,.10)}
+.opt.wrong .k{background:var(--bad);color:#1A0710}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:13px;padding:14px;font-size:14.5px;line-height:1.6}
+.fb.ok{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35)}
+.fb.no{background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.35)}
+.fb b{display:block;margin-bottom:5px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- results ---------- */
+.score-hero{text-align:center;padding:26px 16px 20px}
+.score-hero .ring{width:132px;height:132px;margin:0 auto 16px;position:relative}
+.score-hero .ring svg{transform:rotate(-90deg)}
+.score-hero .ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.score-hero h2{font-size:clamp(22px,5.6vw,30px);font-weight:800;margin-bottom:8px}
+.score-hero p{color:var(--muted);font-size:14.5px;margin:0}
+.rev{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;margin-bottom:10px}
+.rev .q{font-size:14.5px;font-weight:700;margin-bottom:9px;line-height:1.4}
+.rev .line{font-size:13.5px;margin-bottom:5px;display:flex;gap:8px}
+.rev .line .lb{color:var(--muted);flex:0 0 66px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.rev .line.bad .vv{color:#FCA5B5}
+.rev .line.good .vv{color:#6EE7B7}
+.rev .exp{font-size:13.5px;color:#CFDCEC;border-top:1px solid rgba(255,255,255,.07);margin-top:9px;padding-top:9px;line-height:1.6}
+
+/* ---------- certificate ---------- */
+.cert-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.cert-form input{
+  width:100%;padding:14px;border-radius:13px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);color:var(--ink);font-size:16px;font-family:inherit;
+}
+.cert-form input:focus{outline:none;border-color:var(--cyan)}
+.locked{text-align:center;padding:30px 18px}
+.locked .ic{width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;margin:0 auto 14px;color:var(--muted)}
+.locked h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.locked p{color:var(--muted);font-size:14.5px;margin:0 auto 18px;max-width:34ch}
+.cert-wrap{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.cert-wrap img{display:block;width:100%;height:auto}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(8,16,29,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--dim);font-size:10.5px;font-weight:600;letter-spacing:.02em;border-radius:10px}
+.tabbar button svg{width:21px;height:21px}
+.tabbar button.on{color:var(--cyan)}
+.tabbar button .badge{position:absolute;transform:translate(14px,-8px);width:6px;height:6px;border-radius:99px;background:var(--ok)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#0F2237;border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:600;padding:11px 16px;border-radius:12px;z-index:40;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+#printArea{display:none}
+
+@media (min-width:720px){
+  .wrap{padding:34px 28px 40px}
+  .grid9{gap:10px}
+  .tile{padding:14px 12px;min-height:74px}
+  .tile .ic{width:32px;height:32px;flex:0 0 32px;border-radius:9px}
+  .tile .ic svg{width:17px;height:17px}
+  .tile .tx{font-size:14px}
+  .sec p{font-size:15.5px}
+  .opts{gap:10px}
+  .stat b{font-size:24px}
+  body{padding-bottom:100px}
+}
+
+@media (max-width:389px){
+  .brand span span{display:none}
+  .chip{font-size:11px;padding:5px 8px}
+}
+@media (max-width:519px){
+  .tile{flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;min-height:82px}
+  .tile .tx{font-size:11.5px;hyphens:none;overflow-wrap:normal}
+}
+@media (max-width:359px){
+  .tile{gap:6px;padding:9px 7px}
+  .tile .ic{width:22px;height:22px;flex:0 0 22px}
+  .tile .ic svg{width:13px;height:13px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.tabbar,#app,#toast{display:none!important}
+  #printArea{display:block!important;padding:0;margin:0}
+  #printArea img{width:100%;height:auto;display:block}
+  @page{size:A4 landscape;margin:8mm}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3"/></svg></span>
+    <span><b>Network Design &amp; Security</b><span>23–24 Dec · 10:00–12:00 · Akram Ashraf</span></span>
+  </span>
+  <span class="chip" id="chip">Best —</span>
+</header>
+<main id="app"></main>
+<nav class="tabbar" id="tabs" aria-label="Sections"></nav>
+<div id="toast" role="status"></div>
+<div id="printArea"></div>
+<script>
+/* Course content: 9 lessons + 45 questions. Plain data, no libraries. */
+
+const LESSONS = [
+{
+  id: "design", n: 1, title: "Network Design", icon: "design",
+  short: "Three layers, redundancy, sizing to peak",
+  tagline: "A network is a set of decisions made before the first cable is pulled. Get the layers, the redundancy and the numbers right and the rest is configuration.",
+  sections: [
+    { h: "Three layers, three jobs", p: "Access is where users and devices connect: the switch port at the desk, the access point on the ceiling. Distribution is where policy and routing live: VLAN gateways, ACLs, route summarisation, the boundary between one building and another. Core is fast transport between distribution blocks, and nothing else — no user ports, no policy, no services. Collapse the layers when the site is small (a branch runs a collapsed core), but never mix the jobs: a core device that also terminates user VLANs is a core device you cannot change safely." },
+    { h: "Redundancy at every layer", p: "Dual links, dual power supplies, dual paths, dual upstream switches. The test is simple: pull any one cable, switch or power feed and ask what stops working. If the answer is anything a user notices, you found a single point of failure. Redundancy is not free — it costs ports, optics and design effort — so place it where the cost of an outage is higher than the cost of the second path. Stacking, LACP bundles, VRRP/HSRP gateways and redundant power are the usual tools." },
+    { h: "Size to peak, not to average", p: "Capacity planning starts from the busy hour, not the daily average. Take the measured or estimated peak, add about 30 percent headroom for growth and bursts, and choose the link and the uplink count that carry it. The same arithmetic applies to oversubscription: access switches commonly run 20:1 to the uplink, distribution 4:1 to the core, and a data centre far lower because server-to-server traffic dominates. A design that fits exactly at peak is already full." },
+    { h: "Physical and logical are separate decisions", p: "Physical topology is cabling, racks, distances, fibre types, patch panels and power. Logical topology is subnets, VLANs, routing domains, gateway placement and policy. They are decided separately and documented separately. A cable schedule that does not match the addressing plan is how a tidy rack becomes a two-day troubleshooting session." },
+    { h: "Document before you build", p: "Four documents before the first device is configured: the addressing plan (subnets, VLAN IDs, gateway addresses, DHCP scopes, reservations), the device naming convention, the cable schedule, and the rack elevation with port assignments. Documentation written after the build describes what somebody remembers, not what exists." }
+  ],
+  points: [
+    "Access connects, distribution decides, core transports. Do not mix the jobs.",
+    "Test redundancy by removing one component at a time and asking what users lose.",
+    "Plan capacity from the busy hour plus about 30 percent headroom.",
+    "Physical and logical topologies are separate decisions with separate documents.",
+    "Most outages are design decisions, not hardware failures."
+  ],
+  real: "A campus building: 48-port access switches per floor, stacked in pairs, 10G uplinks to a distribution pair, distribution running the VLAN gateways and the ACLs, and a core of two switches carrying only routed transit between buildings.",
+  terms: ["access layer", "distribution layer", "core layer", "collapsed core", "oversubscription", "headroom", "single point of failure", "addressing plan"]
+},
+{
+  id: "vlans", n: 2, title: "VLANs and Subnetting", icon: "vlans",
+  short: "Broadcast domains, trunks, VLSM, addressing plans",
+  tagline: "A VLAN is a broadcast domain you create in software; a subnet is the IP range that lives inside it. Keeping the two aligned is what makes a network explainable.",
+  sections: [
+    { h: "What a VLAN actually is", p: "A VLAN is a Layer 2 broadcast domain defined in switch configuration, not in cabling. Frames stay inside their VLAN: broadcasts, unknown unicast and ARP requests never cross a VLAN boundary unless a router forwards them. That is the whole point — smaller broadcast domains, and a place to apply policy without running a separate cable to every group." },
+    { h: "Access ports and trunks", p: "An access port belongs to one VLAN and sends untagged frames to the device on the other end. A trunk carries many VLANs between switches and inserts an 802.1Q tag with a 12-bit VLAN ID into each frame; the native VLAN is the one sent untagged. Tag mismatches are a classic fault: a trunk with a different native VLAN at each end will pass most traffic and quietly break a few things, which is worse than breaking everything." },
+    { h: "One VLAN, one subnet", p: "The rule that keeps troubleshooting sane: one VLAN equals one IP subnet, with one gateway address on the router or Layer 3 switch. Hosts inside a VLAN reach each other at Layer 2; anything leaving the VLAN is routed. Break the rule and you get two subnets fighting over one broadcast domain, ARP replies arriving from the wrong side, and DHCP scopes handing out addresses that do not match the gateway." },
+    { h: "VLSM: size each subnet to its real host count", p: "Variable Length Subnet Masking means not every subnet gets a /24. Usable hosts are 2^n minus 2, where n is the number of host bits: a /26 gives 62 usable hosts, a /27 gives 30, a /28 gives 14, and a /30 gives exactly 2 for a point-to-point link between two routers. Size to the actual count, add room for growth, and leave the gaps for future VLANs instead of burning a /24 on four devices." },
+    { h: "Plan addressing once", p: "Use one repeatable pattern: site, then function, then VLAN ID, then subnet. For example VLAN 10 management, 20 users, 30 voice, 40 servers, 50 guest, 60 IoT, with VLAN ID and third octet aligned so 10.20.0.0/24 belongs to VLAN 20 at site 10. Write the plan down, then configure from it. Bad subnetting — overlaps, wrong masks, gateways outside the subnet — is the most common cause of the vague complaint that the network is slow." }
+  ],
+  points: [
+    "A VLAN is a broadcast domain in software; a subnet is the IP range inside it.",
+    "Access port carries one VLAN untagged; a trunk carries many with 802.1Q tags.",
+    "One VLAN equals one subnet, one gateway. Keep it that way.",
+    "VLSM: /26 is 62 hosts, /30 is 2 hosts for a point-to-point link.",
+    "Align VLAN ID, subnet and site in one documented pattern."
+  ],
+  real: "A site with 900 users: VLAN 10 management /24, VLAN 20 users /22 (1022 hosts), VLAN 30 voice /24, VLAN 40 servers /24, VLAN 50 guest /24, VLAN 60 IoT /24, and /30 links between the routers.",
+  terms: ["broadcast domain", "access port", "trunk", "802.1Q", "native VLAN", "VLSM", "SVI", "DHCP scope"]
+},
+{
+  id: "switching", n: 3, title: "Switching and Routing", icon: "switch",
+  short: "MAC tables, STP, inter-VLAN routing, OSPF and BGP",
+  tagline: "Switches move frames inside a VLAN; routers move packets between them. Knowing which table answers which question is most of the skill.",
+  sections: [
+    { h: "How a switch forwards", p: "A switch learns source MAC addresses and the port they arrived on, building the MAC address table. A frame with a known destination is forwarded out of exactly one port. A frame with an unknown destination — unknown unicast — is flooded out of every port in the VLAN. Broadcasts are flooded the same way. That is why broadcast-heavy or looping topologies hurt: every flood consumes bandwidth on every port in the VLAN." },
+    { h: "Spanning Tree prevents loops", p: "Redundant links between switches create loops, and a Layer 2 loop has no TTL: frames circulate until the network collapses. Spanning Tree elects a root bridge, then blocks redundant ports so the active topology is a tree. Blocked links stay down until a failure, which means redundancy without load sharing. RSTP converges in seconds rather than tens of seconds. On access ports facing end devices, PortFast skips the listening and learning delay, and BPDU Guard shuts the port if a switch appears where a PC should be." },
+    { h: "Inter-VLAN routing", p: "Traffic between VLANs needs a Layer 3 decision. Two ways: a router with one subinterface per VLAN on a trunk (router on a stick), or a Layer 3 switch with one Switched Virtual Interface per VLAN, which is faster and is the normal enterprise choice. Either way, one gateway address per VLAN, and the hosts point at it." },
+    { h: "Routing protocols by place", p: "Static routes at simple edges: one path, no protocol to maintain. OSPF inside the enterprise: link state, areas, cost based on bandwidth, fast convergence on internal failures. BGP at the internet boundary: policy, autonomous systems, and the ability to choose paths by business rules rather than by speed. Use the protocol that matches the scale and the control you need, not the one you like." },
+    { h: "Verify in a fixed order", p: "When a host cannot reach something, read the tables in order: MAC address table (is the destination learned, on which port), ARP table (did the host resolve the gateway), routing table (does the router have a path), then test with ping and traceroute. Skipping to ping gives you a symptom; the tables give you the reason. A loop or a missing route both look exactly like a slow application from the user side." }
+  ],
+  points: [
+    "Known unicast goes out one port; unknown unicast and broadcast are flooded in the VLAN.",
+    "STP blocks redundant paths to break loops, and leaves them unused until a failure.",
+    "Inter-VLAN traffic needs a router or an L3 switch with one SVI per VLAN.",
+    "Static at simple edges, OSPF inside, BGP at the internet boundary.",
+    "Check MAC table, then ARP, then routing table, then ping and traceroute."
+  ],
+  real: "A distribution pair running OSPF to the core, one SVI per user VLAN, RSTP with the distribution switch as root, and BPDU Guard plus PortFast on every access port facing a desk.",
+  terms: ["MAC address table", "unknown unicast", "STP", "RSTP", "root bridge", "BPDU Guard", "SVI", "OSPF", "BGP"]
+},
+{
+  id: "troubleshooting", n: 4, title: "Troubleshooting", icon: "troubleshoot",
+  short: "Layered method, counters, captures, change control",
+  tagline: "Troubleshooting is a method, not intuition. Work the layers, change one thing at a time, and capture packets when you stop being sure.",
+  sections: [
+    { h: "Work the layers in order", p: "Start at the bottom: is the link up, is the cable good, does the interface show up/up with the right speed and duplex. Then Layer 2: correct VLAN, correct MAC learning, no loop. Then Layer 3: address, mask, gateway, ARP, route. Then Layer 4 and the service: is the port open, is the application listening. Working upward without skipping is slower for ten seconds and much faster for an hour, because it stops you from debugging DNS when the cable is unplugged." },
+    { h: "Read the counters", p: "Interface counters tell you what the packets did. CRC errors and input errors point at cabling, optics or duplex mismatch. Late collisions point at a duplex or cabling problem. Runts and giants point at MTU or a faulty NIC. Discards and queue drops point at congestion. Errors that climb steadily are a physical fault; errors that appear in bursts are usually congestion. Logs and CDP/LLDP neighbours tell you what changed and what is plugged into what." },
+    { h: "ping and traceroute have limits", p: "ping tells you reachability and round-trip time to one address. traceroute tells you where the path stops or slows. Neither tells you why: a firewall dropping ICMP makes a healthy path look dead, and a device rate-limiting ICMP makes a good path look lossy. Use them to locate, then use the tables, counters and logs to explain." },
+    { h: "Change one thing at a time", p: "Write down what you changed, when, and what you expected. Two simultaneous changes make the result unreadable, and a fix that worked by accident becomes a permanent mystery. Before changing anything, capture the current state so you can compare after: interface status, routes, ARP, config diff." },
+    { h: "Capture when you are guessing", p: "Thirty seconds of packets beats an hour of theory. Mirror the port or capture on the host, then look for the pattern: retransmissions, resets, one-way traffic, ARP storms, a handshake that never completes. A capture answers questions no counter can, and it is the evidence you hand to the next team when the fault is not yours." }
+  ],
+  points: [
+    "Bottom up: link, then Layer 2, then Layer 3, then port and service.",
+    "CRC and input errors mean physical; queue drops mean congestion.",
+    "ping and traceroute locate the fault, they do not explain it.",
+    "One change at a time, written down, with the expected result.",
+    "Capture packets the moment you start guessing."
+  ],
+  real: "A user reports a slow application. Link is up at 1G full, no CRC errors, ARP resolves, route exists, ping is clean. A capture shows repeated TCP retransmissions on one flow: the problem is a saturated uplink, not the application server.",
+  terms: ["link state", "CRC errors", "late collisions", "duplex mismatch", "traceroute", "port mirror", "retransmission", "change control"]
+},
+{
+  id: "security", n: 5, title: "Network Security", icon: "security",
+  short: "CIA, least privilege, segmentation, hardening, AAA",
+  tagline: "Every control you deploy maps to confidentiality, integrity or availability. If you cannot name which one, question the control.",
+  sections: [
+    { h: "The three properties", p: "Confidentiality: only authorised parties read the data — encryption, access control, segmentation. Integrity: the data is what it should be — hashing, signed updates, change control, protected management channels. Availability: the service keeps working — redundancy, rate limiting, DDoS protection, tested backups. Security work that ignores availability builds networks that are safe and useless; work that ignores integrity builds networks that are available and wrong." },
+    { h: "Least privilege", p: "Give the minimum that works: the fewest open ports, the smallest VLAN, the narrowest rule, the lowest account privilege, the shortest session. A rule allowing any source to any destination on any port is not a policy, it is a default. Start from deny and add what the service actually needs, documented with an owner and a reason." },
+    { h: "Segment by trust, not by floor plan", p: "Group devices by what they are and what they are allowed to reach: users, servers, management, guest, IoT, voice. A printer and a domain controller do not belong in the same segment because they sit on the same floor. Segmentation limits blast radius: when one laptop is compromised, the attacker inherits exactly one segment, not the company." },
+    { h: "Harden the defaults", p: "Disable unused ports and put them in an unused VLAN. Change default credentials before the device is reachable. Restrict management access to a management VLAN and to specific source addresses, with SSH instead of Telnet. Turn off unnecessary services, keep firmware current, and remove the configuration an installer left behind. Most compromises start with a default that nobody changed." },
+    { h: "AAA on every administrative path", p: "Authentication proves who you are, authorisation decides what you may do, accounting records what you did. Centralise it on RADIUS or TACACS+ so that one disabled account closes every door, and so that every administrative session lands in a log with a name attached. Local accounts with shared passwords make incident review impossible." }
+  ],
+  points: [
+    "Map every control to confidentiality, integrity or availability.",
+    "Least privilege: narrowest rule, smallest segment, lowest role.",
+    "Segment by trust: users, servers, management, guest, IoT.",
+    "Disable unused ports, change defaults, restrict management access.",
+    "AAA on every admin path, centralised and logged."
+  ],
+  real: "A flat /16 for the whole company means one infected laptop can scan and reach every server. Five segments with an inter-segment policy turn the same incident into one contained VLAN.",
+  terms: ["CIA triad", "least privilege", "segmentation", "attack surface", "AAA", "RADIUS", "TACACS+", "blast radius"]
+},
+{
+  id: "nac", n: 6, title: "NAC", icon: "nac",
+  short: "Identity before connectivity, 802.1X, posture, CoA",
+  tagline: "NAC turns the switch port from an open door into a checkpoint: who or what is joining, and is it allowed.",
+  sections: [
+    { h: "Identity before connectivity", p: "Without NAC, plugging a cable into a wall port grants a network address and whatever the VLAN allows. With NAC, the port asks two questions before it forwards traffic: who or what is connecting, and is it in a state that may be trusted. Everything else — VLAN assignment, quarantine, guest access — follows from the answer." },
+    { h: "802.1X and its three roles", p: "802.1X is the standard: the supplicant on the device, the authenticator (the switch port) and the authentication server (RADIUS), speaking EAP between them. Until authentication succeeds the port only passes EAP, so an unauthorised device gets no address and no access. The switch does not store credentials; it relays the exchange and enforces the result." },
+    { h: "MAB for devices that cannot authenticate", p: "Printers, cameras, badge readers and controllers often have no supplicant. MAC Authentication Bypass uses the device MAC address as the credential against RADIUS. It is weak — MAC addresses can be spoofed — so treat it as identification, not authentication, and keep those devices in their own VLAN with a narrow policy." },
+    { h: "Posture and dynamic VLAN assignment", p: "Posture checks the device state before it is trusted: operating system patched, antivirus running, domain joined, disk encrypted. The result of authentication and posture is a VLAN decided by the RADIUS server and pushed to the switch: corporate, quarantine, guest or IoT. A failing device is not refused outright — it is moved somewhere it can be fixed." },
+    { h: "CoA re-decides mid-session", p: "A Change of Authorization lets the RADIUS server re-evaluate a session that is already up: a device that fails a later posture check is moved to quarantine, a disabled account is disconnected. Pair this with a planned fallback: if the RADIUS server is unreachable, the port must land in a defined critical VLAN rather than locking out the whole building." }
+  ],
+  points: [
+    "Identity before connectivity: authenticate, then assign.",
+    "802.1X roles: supplicant, authenticator, authentication server.",
+    "MAB for printers, cameras and controllers, in their own VLAN.",
+    "Posture: patched, protected, domain joined — then trusted.",
+    "CoA re-decides mid-session; plan a critical VLAN for RADIUS outages."
+  ],
+  real: "A company laptop authenticates with 802.1X and lands in the corporate VLAN; an unpatched laptop lands in quarantine with access only to the update server; a badge reader uses MAB into the IoT VLAN; a RADIUS outage puts ports into the critical VLAN instead of locking everyone out.",
+  terms: ["802.1X", "supplicant", "authenticator", "EAP", "MAB", "posture", "dynamic VLAN", "CoA", "quarantine VLAN"]
+},
+{
+  id: "monitoring", n: 7, title: "Network Monitoring", icon: "monitor",
+  short: "SNMP, syslog, flow, baselines, alert design",
+  tagline: "Monitoring is how you find out before the users tell you. Three signals, one baseline, and alerts that mean something.",
+  sections: [
+    { h: "Three signals", p: "Polling with SNMP gives state and counters at intervals: interface status, utilisation, CPU, memory. Syslog gives events as they happen: link down, authentication failure, config change, BGP neighbour reset. Flow records (NetFlow, IPFIX, sFlow) give who talked to whom, how much, and on which port — the only one of the three that tells you about conversations rather than devices. You need all three; each answers a question the others cannot." },
+    { h: "Watch what users feel", p: "Latency, jitter, loss and per-link utilisation. A link at 60 percent average with a 100 percent peak is saturated, and the users feel it in exactly those minutes. Monitor the path users actually take, not only the interfaces the diagrams like." },
+    { h: "Watch what devices report", p: "Interface errors and discards, CPU, memory, temperature, power supply status, fan status, uptime. These catch the failures before they become outages: a rising CRC count is a cable or optic on its way out, a temperature trend is a blocked fan, a memory trend is a leak." },
+    { h: "Baseline first", p: "You cannot call something abnormal until you know what normal looks like. Collect for a couple of weeks, then set thresholds from the observed distribution, not from a guess. Seasonal patterns — Monday morning logins, month-end batch jobs — belong in the baseline, not in an alert." },
+    { h: "Alert on symptoms, not counters", p: "Alert on what a person would notice or what will soon break: loss above a threshold, latency above a threshold, a link down, a power supply failed, a BGP neighbour down. Do not alert on every counter change; noisy monitoring gets muted, and muted monitoring is no monitoring. Every alert needs an owner and a documented action, or it is decoration." }
+  ],
+  points: [
+    "SNMP for state, syslog for events, flow for conversations.",
+    "Track latency, jitter, loss and utilisation per link.",
+    "Track interface errors, discards, CPU, memory, temperature.",
+    "Baseline before you set a threshold.",
+    "Alert on symptoms with an owner and an action."
+  ],
+  real: "A rising CRC count on one uplink, visible in SNMP trends, replaced an optic before it failed. Flow data showed a backup job saturating the link to the data centre every night at 01:00 — a scheduling problem, not a capacity problem.",
+  terms: ["SNMP", "syslog", "NetFlow", "IPFIX", "sFlow", "baseline", "threshold", "alert fatigue"]
+},
+{
+  id: "aci", n: 8, title: "ACI and Data Center", icon: "aci",
+  short: "Spine-leaf, VXLAN, tenants, EPGs, contracts",
+  tagline: "Data centre design starts from server-to-server traffic and ends with policy defined once, in one place.",
+  sections: [
+    { h: "Spine-leaf replaces the three-tier core", p: "Every leaf switch connects to every spine switch, and nothing else connects upward. Any server reaches any other server in the same number of hops — usually two — so latency is predictable and equal-ecmp paths carry the load. Capacity grows by adding a leaf; bandwidth grows by adding a spine. The access and distribution layers of the campus do not survive this model, because east-west traffic does not fit a hierarchy." },
+    { h: "VXLAN carries Layer 2 over Layer 3", p: "VXLAN encapsulates Layer 2 frames inside UDP and carries them across a routed underlay, with a 24-bit VNI giving roughly 16 million segments. A VTEP does the encapsulation at each end. The point is mobility: a workload keeps its address when it moves to another rack, because the overlay follows it, and the access layer never has to be stretched across the building." },
+    { h: "ACI: policy from a controller", p: "ACI puts the policy in a controller (the APIC) and pushes it to the fabric. The model has three pieces: tenants, which separate customers or environments; EPGs (endpoint groups), which group endpoints that behave the same and are allowed the same policy; and contracts, which define what one EPG may say to another, with filters for ports and protocols. The fabric handles the rest — the VLANs, the VXLAN segments, the routing." },
+    { h: "What an EPG and a contract mean", p: "An EPG means these endpoints behave the same: same policy, same services, same reachability. A contract means what they may say to each other, in one direction, with a defined set of ports. Because it is defined once and applied everywhere, the same intent covers a hundred switches — instead of 400 switch-by-switch ACLs that nobody can audit." },
+    { h: "Design for east-west", p: "In a data centre most traffic is server to server: database to application, application to cache, replication between sites. That traffic never crosses a user-facing firewall, and it dominates the fabric. Size the fabric for east-west, keep oversubscription low, and put policy where it can see that traffic — which is exactly why policy in the fabric beats policy at the perimeter." }
+  ],
+  points: [
+    "Spine-leaf: every leaf to every spine, two hops, predictable latency, ECMP.",
+    "VXLAN: Layer 2 over Layer 3, VNI per segment, VTEP at each end.",
+    "ACI: tenants, EPGs, contracts, all defined on the controller.",
+    "EPG means same behaviour; contract means what they may say.",
+    "East-west traffic dominates: design for server to server."
+  ],
+  real: "A three-tier data centre replaced by two spines and eight leaves, VXLAN between racks, and ACI tenants per environment: production and staging cannot reach each other because no contract exists between their EPGs.",
+  terms: ["spine-leaf", "VXLAN", "VNI", "VTEP", "underlay", "overlay", "APIC", "tenant", "EPG", "contract"]
+},
+{
+  id: "firewall", n: 9, title: "Firewall", icon: "firewall",
+  short: "Stateful inspection, zones, rule hygiene, NGFW",
+  tagline: "The firewall is the one place where every conversation is a decision — and the rule set is only as good as its last review.",
+  sections: [
+    { h: "Stateful inspection", p: "A stateful firewall keeps a session table. When it permits a connection outbound, the return traffic is allowed automatically because it matches an existing session. That is what makes it usable: you write one rule per service, not two, and unsolicited inbound packets are dropped because they match no session. The table has timers and limits, and a full table is itself an outage." },
+    { h: "Zones and default deny", p: "Group interfaces into zones: inside, outside, DMZ, and usually management. Traffic between zones is a policy decision, never a default. Public-facing services live in the DMZ so that a compromised web server is not already inside the network. Write the policy as deny by default, permit by exception, and log what you deny so you can see both the attacks and your own mistakes." },
+    { h: "Rules that can be read", p: "Each rule names a specific source, destination and service, in an order that does not shadow the rules below it. Name rules by intent, attach an owner and a date, and keep a ticket reference. A rule set with hundreds of any-any entries is not a policy; it is a list of accidents. Review quarterly, check hit counts, and delete what nobody can justify." },
+    { h: "NAT is not security", p: "Network Address Translation hides internal addresses and conserves public ones. It is not a control: it does not inspect content, does not authenticate anyone, and does not stop outbound traffic from a compromised host. Confusing NAT with security is how organisations end up with a single flat internal network behind a router and no policy inside it." },
+    { h: "Next-generation adds context", p: "Application awareness identifies the application rather than the port, so a policy can allow the business application and block the tunnelled traffic on the same port. Intrusion prevention inspects the payload for known attack patterns. Both cost CPU and produce false positives, so tune them and keep them in the path where they can see the traffic — inline, with a bypass plan if the device fails." }
+  ],
+  points: [
+    "Stateful: allow the session once, return traffic follows.",
+    "Zones inside, outside, DMZ: inter-zone traffic is always a decision.",
+    "Deny by default, permit by exception, log what you deny.",
+    "NAT hides addresses; it does not secure them.",
+    "Review rules quarterly and delete what nobody can justify."
+  ],
+  real: "A web server in the DMZ accepts 443 from the internet, reaches the database on 1433 only, and nothing else. Outbound from inside is permitted per application, logged, and reviewed each quarter against hit counts.",
+  terms: ["stateful inspection", "session table", "DMZ", "default deny", "shadowed rule", "NAT", "NGFW", "IPS", "rule hygiene"]
+}
+];
+
+const BANK = [
+/* ---------- 1. Network Design ---------- */
+{ id: "d1", t: "design", q: "What is the main job of the distribution layer?", o: ["Forward frames between access switches without any policy", "Enforce policy and route between the access layer and the core", "Provide physical connections for user devices", "Terminate internet circuits and run BGP only"], a: 1, e: "Distribution is where VLAN gateways, ACLs and route summarisation live, and where access blocks meet the core. Access connects users and the core only transports." },
+{ id: "d2", t: "design", q: "A link carries 700 Mbps at the busy hour. Using the sizing rule from this course, which capacity fits?", o: ["700 Mbps", "800 Mbps", "1 Gbps", "10 Gbps"], a: 2, e: "700 Mbps plus about 30 percent headroom is 910 Mbps, so a 1 Gbps link is the smallest that fits. 700 or 800 Mbps would already be full at peak." },
+{ id: "d3", t: "design", q: "Which item is a single point of failure in a two-switch core design?", o: ["Two uplinks from one access switch bundled with LACP", "Both core switches powered from the same non-redundant PDU", "Two separate fibre paths between buildings", "Stacked access switches with dual power supplies"], a: 1, e: "Two switches on one power feed are still one failure: lose the PDU and both core switches stop. Redundancy must remove the shared dependency, not just duplicate the device." },
+{ id: "d4", t: "design", q: "Which of these is a logical topology decision rather than a physical one?", o: ["Which fibre type runs between buildings", "Which rack unit each switch occupies", "Which subnets and routing domains exist", "Which patch panel port feeds which desk"], a: 2, e: "Subnets, VLANs and routing domains are the logical topology. Cabling, racks and patch panels are the physical topology, decided and documented separately." },
+{ id: "d5", t: "design", q: "What should exist before the first device is configured?", o: ["A completed network diagram of the finished build only", "An addressing plan, device naming convention, cable schedule and rack elevation", "A list of the vendor models being purchased", "The firewall rule set for the internet edge"], a: 1, e: "Documentation written before the build describes the design; written after, it describes what someone remembers. The addressing plan, naming, cable schedule and rack elevation are the four that must come first." },
+
+/* ---------- 2. VLANs and Subnetting ---------- */
+{ id: "v1", t: "vlans", q: "How many usable host addresses does a /26 subnet provide?", o: ["30", "62", "64", "126"], a: 1, e: "A /26 has 6 host bits: 2^6 = 64 addresses, minus the network and broadcast addresses gives 62 usable hosts." },
+{ id: "v2", t: "vlans", q: "Which subnet mask is normally used on a point-to-point link between two routers?", o: ["/30, giving 2 usable addresses", "/24, giving 254 usable addresses", "/28, giving 14 usable addresses", "/26, giving 62 usable addresses"], a: 0, e: "A /30 has 2 host bits: 4 addresses minus network and broadcast leaves exactly 2, one for each end of the link." },
+{ id: "v3", t: "vlans", q: "A switch port must carry VLANs 10, 20 and 30 to another switch. What is it configured as?", o: ["An access port in VLAN 10", "A trunk port with 802.1Q tagging", "Three separate access ports", "A routed port with an IP address"], a: 1, e: "A trunk carries multiple VLANs and inserts an 802.1Q tag with the VLAN ID in each frame. An access port belongs to exactly one VLAN." },
+{ id: "v4", t: "vlans", q: "Why does the course insist on one VLAN equals one subnet?", o: ["Because switches cannot forward more than one subnet", "Because it keeps the broadcast domain and the Layer 3 boundary aligned, so ARP, DHCP and troubleshooting stay predictable", "Because 802.1Q only allows one subnet per tag", "Because VLAN IDs are derived from the subnet mask"], a: 1, e: "Two subnets in one broadcast domain produce ARP replies from the wrong side and DHCP scopes that do not match the gateway. Aligning them keeps every fault explainable." },
+{ id: "v5", t: "vlans", q: "What is required for traffic to move between two VLANs?", o: ["Nothing, VLANs route automatically on any switch", "A router, or a Layer 3 switch with one SVI per VLAN", "A trunk port on each host", "A second default gateway on the same subnet"], a: 1, e: "VLANs are separate broadcast domains, so crossing between them is a Layer 3 decision: a router interface or an SVI per VLAN on a Layer 3 switch." },
+
+/* ---------- 3. Switching and Routing ---------- */
+{ id: "s1", t: "switching", q: "What does a switch do with a frame whose destination MAC address is not in its MAC table?", o: ["Drops it and sends an ICMP unreachable", "Floods it out of every port in the VLAN", "Sends it to the default gateway", "Holds it until the MAC is learned"], a: 1, e: "Unknown unicast is flooded out of every port in the same VLAN. Broadcasts are flooded the same way, which is why loops and broadcast-heavy segments hurt." },
+{ id: "s2", t: "switching", q: "What does Spanning Tree do with a redundant link between two switches?", o: ["Load balances traffic across it", "Blocks it so the active topology has no loop, leaving it unused until a failure", "Shuts down the slower switch", "Converts it to a routed link"], a: 1, e: "STP elects a root bridge and blocks redundant ports so frames cannot loop. Redundancy without load sharing is the trade-off." },
+{ id: "s3", t: "switching", q: "A host cannot reach another host in the same VLAN. Which table do you check first?", o: ["The routing table", "The MAC address and ARP tables", "The firewall session table", "The BGP neighbour table"], a: 1, e: "Inside one VLAN no routing is involved, so the question is whether the switch learned the destination MAC and whether the host resolved ARP. The routing table only matters when traffic leaves the VLAN." },
+{ id: "s4", t: "switching", q: "Which routing protocol is normally used inside an enterprise network?", o: ["BGP, because it scales best", "OSPF, with cost based on bandwidth", "RIP, because it converges fastest", "Static routes only, for every subnet"], a: 1, e: "OSPF is the usual interior choice: link state, areas, bandwidth-based cost, fast convergence. BGP belongs at the internet boundary where policy matters more than speed." },
+{ id: "s5", t: "switching", q: "What does a Layer 3 switch need in order to route between VLANs?", o: ["One physical interface per VLAN", "One switched virtual interface (SVI) per VLAN, each with an IP address", "A trunk port connected to a router", "A separate DHCP server per VLAN"], a: 1, e: "An SVI gives each VLAN a Layer 3 interface on the switch itself, so routing between VLANs happens in hardware instead of going out to a router." },
+
+/* ---------- 4. Troubleshooting ---------- */
+{ id: "t1", t: "troubleshooting", q: "A user reports no connectivity at all. Where does the layered method start?", o: ["The application server logs", "The physical link: cable, interface status, speed and duplex", "The DNS zone file", "The firewall rule set"], a: 1, e: "Start at the bottom: link up or down, cable and optics, speed and duplex. Everything above it is guesswork until the physical layer is confirmed." },
+{ id: "t2", t: "troubleshooting", q: "Which tool shows where along the path the traffic stops?", o: ["ping", "traceroute", "arp", "netstat"], a: 1, e: "ping confirms reachability to one address; traceroute walks the path and shows the last hop that answered, which locates the problem. Neither explains the cause." },
+{ id: "t3", t: "troubleshooting", q: "Which interface counter points at a cabling, optic or duplex problem?", o: ["Output queue drops", "CRC and input errors", "Broadcast packets", "Interface resets"], a: 1, e: "CRC and input errors mean frames arrived damaged: cabling, optics or duplex mismatch. Queue drops point at congestion instead." },
+{ id: "t4", t: "troubleshooting", q: "Why change one thing at a time and write it down?", o: ["Because change logs are a compliance requirement", "Because two simultaneous changes make the result unreadable, and a fix that worked by accident becomes a permanent mystery", "Because devices reject multiple configuration lines", "Because it reduces the number of tickets"], a: 1, e: "A single change with a recorded expectation tells you what caused the change in behaviour. Two changes at once tell you nothing, even when the problem disappears." },
+{ id: "t5", t: "troubleshooting", q: "When should you take a packet capture?", o: ["Only after the vendor asks for one", "When the tables and counters do not explain the behaviour and you are guessing", "Only for voice traffic", "Never, because captures are not evidence"], a: 1, e: "Thirty seconds of packets beats an hour of theory. Capture as soon as you stop being sure, and look for retransmissions, resets, one-way traffic or a handshake that never completes." },
+
+/* ---------- 5. Network Security ---------- */
+{ id: "x1", t: "security", q: "Which property of the CIA triad does encryption protect?", o: ["Confidentiality", "Integrity", "Availability", "Accountability"], a: 0, e: "Encryption keeps data unreadable to parties without the key, which is confidentiality. Integrity is about the data being unchanged, availability about the service staying up." },
+{ id: "x2", t: "security", q: "Which rule is an example of least privilege?", o: ["Permit any source to any destination on any port", "Permit the DMZ web server to reach the database on TCP 1433 only", "Permit the whole server VLAN to the whole user VLAN", "Permit all traffic between management and users"], a: 1, e: "Least privilege means the narrowest source, destination and service that makes the application work, documented with an owner." },
+{ id: "x3", t: "security", q: "Which grouping follows the segmentation principle taught in this course?", o: ["One VLAN per floor of the building", "Users, servers, management, guest and IoT in separate segments", "One VLAN for everything with a firewall at the edge", "Separate VLANs per switch"], a: 1, e: "Segment by trust and function, not by physical layout. A printer and a domain controller on the same floor do not belong in the same segment." },
+{ id: "x4", t: "security", q: "Which set of actions is basic device hardening?", o: ["Enabling Telnet for easier access", "Disabling unused ports, changing default credentials and restricting management access", "Putting all ports in the native VLAN", "Sharing one local admin account across the team"], a: 1, e: "Most compromises start with a default nobody changed. Unused ports off, defaults changed, management restricted to a management VLAN over SSH." },
+{ id: "x5", t: "security", q: "What does AAA stand for, and what does each part do?", o: ["Access, Audit, Archive", "Authentication, Authorisation, Accounting", "Alert, Alert, Alert", "Authorisation, Aggregation, Authentication"], a: 1, e: "Authentication proves identity, authorisation decides what is permitted, accounting records what happened. Centralising it on RADIUS or TACACS+ makes every admin session attributable." },
+
+/* ---------- 6. NAC ---------- */
+{ id: "n1", t: "nac", q: "What are the three roles in 802.1X?", o: ["Client, switch and firewall", "Supplicant, authenticator and authentication server", "User, VLAN and gateway", "Certificate, password and token"], a: 1, e: "The supplicant runs on the device, the authenticator is the switch port, and the authentication server is RADIUS. The switch relays EAP and enforces the result." },
+{ id: "n2", t: "nac", q: "When is MAC Authentication Bypass (MAB) used?", o: ["For laptops with a certificate", "For devices that cannot run an 802.1X supplicant, such as printers and cameras", "For guest users who forgot a password", "For switches authenticating to each other"], a: 1, e: "MAB uses the MAC address as the credential for devices without a supplicant. It can be spoofed, so treat it as identification and keep those devices in their own VLAN." },
+{ id: "n3", t: "nac", q: "What is a posture check?", o: ["A check of the switch port speed", "A check of the device state — patched, antivirus running, domain joined — before it is trusted", "A check of the RADIUS server certificate", "A check of the VLAN ID assigned by the switch"], a: 1, e: "Posture verifies the endpoint is in a state you are willing to trust. The result decides which VLAN the port lands in." },
+{ id: "n4", t: "nac", q: "How does dynamic VLAN assignment work?", o: ["The switch chooses a VLAN by port number", "The RADIUS server returns the VLAN and the switch places the port in it", "The client requests a VLAN in DHCP", "The firewall maps the user to a VLAN"], a: 1, e: "After authentication and posture, RADIUS returns attributes such as the VLAN, and the switch applies them to that session." },
+{ id: "n5", t: "nac", q: "What does a Change of Authorization (CoA) allow?", o: ["Changing the switch configuration permanently", "Re-deciding an existing session mid-flight, for example moving a device to quarantine", "Changing a user password", "Rotating the RADIUS shared secret"], a: 1, e: "CoA lets RADIUS re-evaluate a session that is already up: a device that fails a later posture check is moved, or a disabled account is disconnected." },
+
+/* ---------- 7. Network Monitoring ---------- */
+{ id: "m1", t: "monitoring", q: "Which signal tells you who talked to whom and how much?", o: ["SNMP polling", "Syslog", "Flow records such as NetFlow or IPFIX", "LLDP neighbours"], a: 2, e: "Flow records describe conversations: source, destination, port and volume. SNMP gives device state, syslog gives events." },
+{ id: "m2", t: "monitoring", q: "Which set of metrics do users actually feel?", o: ["CPU and memory of the core switch", "Latency, jitter, loss and utilisation per link", "Uptime and firmware version", "Number of configured VLANs"], a: 1, e: "Users feel delay, variation in delay, dropped packets and a saturated link. Device health matters, but these are the ones that show up as complaints." },
+{ id: "m3", t: "monitoring", q: "Why baseline the network before setting thresholds?", o: ["Because thresholds are legally required", "Because you cannot call something abnormal until you know what normal looks like", "Because baselines reduce licence cost", "Because SNMP needs a baseline to start"], a: 1, e: "Thresholds set from a guess produce false alarms. Two weeks of data, including seasonal patterns, gives you a defensible normal." },
+{ id: "m4", t: "monitoring", q: "What is the recommended alerting approach?", o: ["Alert on every counter change so nothing is missed", "Alert on symptoms and thresholds, with an owner and an action for each alert", "Alert only when users complain", "Alert once a month in a report"], a: 1, e: "Noisy monitoring gets muted, and muted monitoring is no monitoring. Each alert needs a person and a documented action." },
+{ id: "m5", t: "monitoring", q: "A steadily rising CRC error count on one uplink most likely means:", o: ["A routing loop", "A failing cable or optic", "A DHCP scope exhaustion", "A DNS misconfiguration"], a: 1, e: "CRC errors are damaged frames: physical. A count that climbs steadily is a cable or optic on its way out, and replacing it prevents an outage." },
+
+/* ---------- 8. ACI and Data Center ---------- */
+{ id: "a1", t: "aci", q: "What is the main advantage of a spine-leaf fabric?", o: ["It removes the need for IP routing", "Every leaf is the same number of hops from every other leaf, giving predictable latency and equal-cost paths", "It requires fewer switches than three-tier in every case", "It eliminates the need for a firewall"], a: 1, e: "Every leaf connects to every spine, so any server reaches any server in two hops, with ECMP carrying the load. Capacity grows by adding leaves, bandwidth by adding spines." },
+{ id: "a2", t: "aci", q: "What does VXLAN do?", o: ["Encrypts traffic between data centres", "Carries Layer 2 frames over a Layer 3 underlay, so a workload keeps its address when it moves", "Replaces OSPF inside the fabric", "Compresses flow records"], a: 1, e: "VXLAN encapsulates Layer 2 in UDP with a 24-bit VNI, so segments follow workloads across a routed underlay instead of stretching the access layer." },
+{ id: "a3", t: "aci", q: "In ACI, what does an EPG represent?", o: ["A physical switch port", "A group of endpoints that behave the same and share the same policy", "A routing protocol instance", "A backup schedule"], a: 1, e: "An endpoint group collects endpoints with the same behaviour and the same policy. Contracts then define what one EPG may say to another." },
+{ id: "a4", t: "aci", q: "What does a contract define in ACI?", o: ["The VLAN ID of each port", "What one EPG may communicate with another, in a direction, with defined filters", "The physical cabling between leaves", "The controller backup policy"], a: 1, e: "A contract is the policy between EPGs, with filters for ports and protocols. Defined once on the controller, it applies across the whole fabric." },
+{ id: "a5", t: "aci", q: "Why is east-west traffic the main design driver in a data centre?", o: ["Because it crosses the internet more often", "Because most traffic is server to server, so the fabric must carry it with low oversubscription", "Because it is always encrypted", "Because it only happens at night"], a: 1, e: "Database to application, application to cache, replication between sites: server-to-server traffic dominates and never crosses a user-facing firewall, so the fabric is sized for it." },
+
+/* ---------- 9. Firewall ---------- */
+{ id: "f1", t: "firewall", q: "What does stateful inspection do for return traffic?", o: ["It requires a separate inbound rule for every session", "It permits return traffic that matches an existing session in the state table", "It blocks all return traffic by default", "It inspects only the first packet of each flow"], a: 1, e: "A stateful firewall tracks sessions, so permitting the outbound connection is enough; the replies match the session and are allowed without a second rule." },
+{ id: "f2", t: "firewall", q: "What is the purpose of a DMZ?", o: ["To give guests faster internet", "To hold public-facing services so a compromised server is not already inside the internal network", "To replace the internal firewall", "To store backups"], a: 1, e: "The DMZ is a zone between outside and inside: internet-facing services live there, reachable from outside but separated from internal systems." },
+{ id: "f3", t: "firewall", q: "Which rule set behaviour matches the course recommendation?", o: ["Permit all, then block known bad addresses", "Deny by default, permit by exception, and log what you deny", "Permit all internal traffic and rely on NAT", "Permit all, and rely on endpoint antivirus"], a: 1, e: "Deny by default with explicit permits is a policy. Logging denials shows both the attacks and your own configuration mistakes." },
+{ id: "f4", t: "firewall", q: "What does NAT actually provide?", o: ["Payload inspection and intrusion prevention", "Address hiding and public address conservation, not security", "User authentication", "Application identification"], a: 1, e: "NAT translates addresses. It does not inspect content, authenticate anyone, or stop outbound traffic from a compromised host." },
+{ id: "f5", t: "firewall", q: "What does good rule hygiene look like?", o: ["Adding a rule whenever something breaks, and never removing any", "A quarterly review with hit counts, an owner per rule, and removal of anything nobody can justify", "Ordering rules by age, oldest first", "Keeping a permit-any rule at the top as a safety net"], a: 1, e: "Rule sets grow by accident. A scheduled review with hit counts, owners and removal of dead rules keeps the policy readable and auditable." }
+];
+
+</script>
+<script>
+/* Network Design and Security — course app. Vanilla JS, no libraries. */
+
+const KEY = "nds-course-v1";
+const PASS = 70;
+const EXAM_SIZE = 20;
+
+const ICONS = {
+  design: '<path d="M12 3v4M12 17v4M4 12H3M21 12h-1"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3" r="1.4"/><circle cx="12" cy="21" r="1.4"/><circle cx="3" cy="12" r="1.4"/><circle cx="21" cy="12" r="1.4"/>',
+  vlans: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="10" cy="17" r="1.3"/>',
+  switch: '<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/>',
+  troubleshoot: '<path d="M3 12h4l2-4 3 8 2-4h7"/>',
+  security: '<path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  nac: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  monitor: '<path d="M3 17l4-5 3 3 4-6 4 5"/><path d="M3 20h18"/>',
+  aci: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+  firewall: '<path d="M4 6h16M4 12h16M4 18h16M8 6v6M16 12v6"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>',
+  book: '<path d="M5 4h9a3 3 0 013 3v13H8a3 3 0 01-3-3V4z"/><path d="M9 8h5M9 12h5"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.7-1.5 1.2-1.5 2.5"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>',
+  award: '<circle cx="12" cy="9" r="5"/><path d="M9 13l-1.5 7L12 18l4.5 2L15 13"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  download: '<path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/>',
+  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>',
+  arrow: '<path d="M5 12h13M13 6l6 6-6 6"/>',
+  back: '<path d="M19 12H6M11 6l-6 6 6 6"/>',
+  flame: '<path d="M12 3c3 3.5 5 5.5 5 9a5 5 0 01-10 0c0-1.5.6-2.6 1.5-3.8"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
+};
+
+function icon(name, cls) {
+  return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+}
+
+/* ---------------- storage ---------------- */
+const DEFAULT = { read: [], topicBest: {}, examBest: 0, exam: null, name: "", issued: null, certScore: 0 };
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return Object.assign({}, DEFAULT);
+    return Object.assign({}, DEFAULT, JSON.parse(raw));
+  } catch (e) { return Object.assign({}, DEFAULT); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+let store = load();
+
+/* ---------------- helpers ---------------- */
+const app = document.getElementById("app");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const topicOf = (id) => LESSONS.find((l) => l.id === id);
+const byTopic = (id) => BANK.filter((q) => q.t === id);
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pct = (c, t) => (t ? Math.round((c / t) * 100) : 0);
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+/* ---------------- state ---------------- */
+const state = { view: "home", lessonId: null, quiz: null, certImg: null };
+
+/* ---------------- shared chrome ---------------- */
+function topbar() {
+  const best = store.examBest ? store.examBest + "%" : "—";
+  document.getElementById("chip").textContent = "Best " + best;
+}
+
+function tabs() {
+  const items = [
+    ["home", "Home", "home"],
+    ["lessons", "Lessons", "book"],
+    ["quiz", "Quiz", "quiz"],
+    ["cert", "Certificate", "award"]
+  ];
+  document.getElementById("tabs").innerHTML = items.map((it) =>
+    '<button data-nav="' + it[0] + '" class="' + (state.view === it[0] || (state.view === "lesson" && it[0] === "lessons") || (state.view === "quizrun" && it[0] === "quiz") || (state.view === "result" && it[0] === "quiz") ? "on" : "") + '">' +
+    icon(it[2]) + "<span>" + it[1] + "</span></button>"
+  ).join("");
+}
+
+/* ---------------- home ---------------- */
+function viewHome() {
+  const read = store.read.length;
+  const p = pct(read, LESSONS.length);
+  const tiles = LESSONS.map((l) =>
+    '<button class="tile' + (store.read.indexOf(l.id) > -1 ? " done" : "") + '" data-lesson="' + l.id + '">' +
+      '<span class="ic">' + icon(l.icon) + "</span>" +
+      '<span class="tx">' + esc(l.title) + "</span>" +
+    "</button>"
+  ).join("");
+
+  const certLine = store.examBest >= PASS
+    ? '<span style="color:var(--ok);font-weight:700">Certificate unlocked</span>'
+    : "Pass the exam to unlock it";
+
+  app.innerHTML =
+  '<div class="wrap">' +
+    '<div class="eyebrow">Course · Network Design and Security</div>' +
+    '<h1 class="hero">Network Design <em>and Security</em></h1>' +
+    '<p class="lede">Two days. Nine topics. One network you can design, run, and defend.</p>' +
+    '<div class="meta">' +
+      '<div class="m">' + icon("cal") + "<span><b>23–24 December</b> · Wednesday &amp; Thursday</span></div>" +
+      '<div class="m">' + icon("clock") + "<span><b>10:00 AM – 12:00 PM</b></span></div>" +
+      '<div class="m">' + icon("user") + "<span><b>Akram Ashraf</b> · Senior Network Engineer</span></div>" +
+    "</div>" +
+    '<div class="shead"><h2>Nine topics</h2><span>' + read + " / " + LESSONS.length + " read</span></div>" +
+    '<div class="grid9">' + tiles + "</div>" +
+    '<div class="shead"><h2>Your progress</h2><span>' + certLine + "</span></div>" +
+    '<div class="panel">' +
+      '<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Lessons read</span><span style="color:var(--ink);font-weight:700">' + p + '%</span></div>' +
+      '<div class="pbar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="stat-row">' +
+        '<div class="stat"><b>' + read + "</b><span>of 9 lessons</span></div>" +
+        '<div class="stat"><b>' + (store.examBest || 0) + "%</b><span>best exam</span></div>" +
+        '<div class="stat"><b>' + BANK.length + "</b><span>questions</span></div>" +
+      "</div>" +
+      '<div class="btn-row">' +
+        '<button class="btn" data-nav="lessons">Start the lessons</button>' +
+        '<button class="btn ghost" data-nav="quiz">Take the exam</button>' +
+      "</div>" +
+    "</div>" +
+    '<div class="shead"><h2>How the two days run</h2></div>' +
+    '<div class="panel" style="font-size:14.5px;color:#D4DFEE;line-height:1.65">' +
+      "<p><b style='color:var(--ink)'>Day one builds the network.</b> Design, VLANs and subnetting, switching and routing, and the troubleshooting method that proves it works.</p>" +
+      "<p><b style='color:var(--ink)'>Day two runs and defends it.</b> Security, NAC, monitoring, the data centre fabric, and the firewall where every conversation is a decision.</p>" +
+      "<p style='margin:0'>Each lesson ends with what the topic looks like in a real deployment, and the quiz checks the whole course with 45 questions.</p>" +
+    "</div>" +
+  "</div>";
+}
+
+/* ---------------- lessons ---------------- */
+function viewLessons() {
+  const rows = LESSONS.map((l) => {
+    const done = store.read.indexOf(l.id) > -1;
+    const best = store.topicBest[l.id];
+    const meta = best ? " · best " + best + "%" : "";
+    return '<button class="lesson-row' + (done ? " done" : "") + '" data-lesson="' + l.id + '">' +
+      '<span class="n">' + String(l.n).padStart(2, "0") + "</span>" +
+      '<span class="mid"><b>' + esc(l.title) + "</b><span>" + esc(l.short) + meta + "</span></span>" +
+      '<span class="dot"></span>' +
+    "</button>";
+  }).join("");
+
+  app.innerHTML = '<div class="wrap">' +
+    '<div class="eyebrow">Lessons</div>' +
+    '<h1 class="hero" style="font-size:clamp(26px,6.4vw,40px);margin-bottom:10px">The nine topics</h1>' +
+    '<p class="lede" style="margin-bottom:18px">Read a topic, then take its five-question quiz. Every lesson is the technical content for that slot in the two days.</p>' +
+    rows +
+    '<div class="btn-row"><button class="btn block" data-nav="quiz">Go to the quizzes</button></div>' +
+  "</div>";
+}
+
+function viewLesson() {
+  const l = topicOf(state.lessonId);
+  if (!l) return go("lessons");
+  const done = store.read.indexOf(l.id) > -1;
+  const idx = LESSONS.indexOf(l);
+  const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
+
+  const secs = l.sections.map((s) => '<div class="sec"><h3>' + esc(s.h) + "</h3><p>" + esc(s.p) + "</p></div>").join("");
+  const points = l.points.map((p) => "<li>" + esc(p) + "</li>").join("");
+  const terms = l.terms.map((t) => "<span>" + esc(t) + "</span>").join("");
+
+  app.innerHTML = '<div class="wrap">' +
+    '<button class="btn soft" style="min-height:40px;padding:8px 14px;font-size:13px;margin-bottom:16px" data-nav="lessons">' + icon("back") + " All lessons</button>" +
+    '<div class="lesson-head"><div class="num">Topic ' + String(l.n).padStart(2, "0") + " of 9</div>" +
+      "<h1>" + esc(l.title) + "</h1><p>" + esc(l.tagline) + "</p></div>" +
+    secs +
+    '<div class="kp"><h4>Key points</h4><ul>' + points + "</ul></div>" +
+    '<div class="real"><h4>In a real deployment</h4><p>' + esc(l.real) + "</p></div>" +
+    '<div class="terms">' + terms + "</div>" +
+    '<div class="btn-row">' +
+      '<button class="btn' + (done ? " ghost" : "") + '" data-read="' + l.id + '">' + (done ? "Marked as read" : "Mark as read") + "</button>" +
+      '<button class="btn ghost" data-quiztopic="' + l.id + '">Quiz this topic</button>' +
+    "</div>" +
+    '<div class="btn-row" style="margin-top:10px">' +
+      (prev ? '<button class="btn soft" data-lesson="' + prev.id + '">' + icon("back") + " " + esc(prev.title) + "</button>" : "") +
+      (next ? '<button class="btn soft" data-lesson="' + next.id + '">' + esc(next.title) + " " + icon("arrow") + "</button>" : "") +
+    "</div>" +
+  "</div>";
+}
+
+/* ---------------- quiz menu ---------------- */
+function viewQuizMenu() {
+  const resume = store.exam
+    ? '<div class="panel" style="border-color:var(--line);margin-bottom:14px">' +
+        "<div style='font-size:14px;font-weight:700;margin-bottom:4px'>Exam in progress</div>" +
+        "<div style='font-size:13px;color:var(--muted);margin-bottom:12px'>Question " + (store.exam.idx + 1) + " of " + store.exam.ids.length + " saved on this device.</div>" +
+        '<div class="btn-row" style="margin:0"><button class="btn" data-resume="1">Continue</button><button class="btn ghost" data-drop="1">Start over</button></div>' +
+      "</div>"
+    : "";
+
+  const topics = LESSONS.map((l) => {
+    const best = store.topicBest[l.id];
+    const badge = best ? " · best " + best + "%" : " · 5 questions";
+    return '<button class="mode-card" data-quiztopic="' + l.id + '">' +
+      '<span class="ic">' + icon(l.icon) + "</span>" +
+      '<span class="mid"><b>' + esc(l.title) + "</b><span>Topic quiz" + badge + "</span></span>" +
+      '<span class="go">' + icon("arrow") + "</span>" +
+    "</button>";
+  }).join("");
+
+  app.innerHTML = '<div class="wrap">' +
+    '<div class="eyebrow">Quiz</div>' +
+    '<h1 class="hero" style="font-size:clamp(26px,6.4vw,40px);margin-bottom:10px">Test yourself</h1>' +
+    '<p class="lede" style="margin-bottom:18px">One topic at a time, or the full exam: ' + EXAM_SIZE + " random questions from a bank of " + BANK.length + ". Pass mark is " + PASS + "%.</p>" +
+    resume +
+    '<button class="mode-card" data-exam="1" style="border-color:var(--line);background:rgba(56,189,248,.08)">' +
+      '<span class="ic">' + icon("flame") + "</span>" +
+      '<span class="mid"><b>Full exam</b><span>' + EXAM_SIZE + " random questions · pass at " + PASS + "%" + (store.examBest ? " · best " + store.examBest + "%" : "") + "</span></span>" +
+      '<span class="go">' + icon("arrow") + "</span>" +
+    "</button>" +
+    '<div class="shead"><h2>By topic</h2><span>5 questions each</span></div>' +
+    topics +
+  "</div>";
+}
+
+/* ---------------- quiz runner ---------------- */
+function examIds() {
+  // 2 questions from every topic, then fill the rest from the whole bank, then shuffle.
+  let picked = [];
+  LESSONS.forEach((l) => { picked = picked.concat(shuffle(byTopic(l.id).map((q) => q.id)).slice(0, 2)); });
+  const rest = shuffle(BANK.map((q) => q.id).filter((id) => picked.indexOf(id) === -1));
+  picked = picked.concat(rest.slice(0, EXAM_SIZE - picked.length));
+  return shuffle(picked);
+}
+
+function startExam() {
+  const ids = examIds();
+  state.quiz = { mode: "exam", ids: ids, idx: 0, answers: {}, checked: {} };
+  store.exam = { ids: ids, idx: 0, answers: {}, started: Date.now() };
+  save();
+  state.view = "quizrun";
+  render();
+}
+
+function startTopic(id) {
+  const ids = byTopic(id).map((q) => q.id);
+  state.quiz = { mode: "topic", topic: id, ids: ids, idx: 0, answers: {}, checked: {} };
+  state.view = "quizrun";
+  render();
+}
+
+function resumeExam() {
+  const e = store.exam;
+  if (!e) return startExam();
+  state.quiz = { mode: "exam", ids: e.ids, idx: e.idx, answers: e.answers || {}, checked: {} };
+  state.view = "quizrun";
+  render();
+}
+
+function persistExam() {
+  if (!state.quiz || state.quiz.mode !== "exam") return;
+  store.exam = { ids: state.quiz.ids, idx: state.quiz.idx, answers: state.quiz.answers, started: (store.exam && store.exam.started) || Date.now() };
+  save();
+}
+
+function viewQuestion() {
+  const z = state.quiz;
+  const q = BANK.find((x) => x.id === z.ids[z.idx]);
+  const picked = z.answers[q.id];
+  const checked = z.mode === "topic" && z.checked[q.id];
+  const isLast = z.idx === z.ids.length - 1;
+  const topic = topicOf(q.t);
+
+  const opts = q.o.map((o, i) => {
+    let cls = "opt";
+    if (checked) {
+      if (i === q.a) cls += " right";
+      else if (i === picked) cls += " wrong";
+      else cls += " dim";
+    } else if (i === picked) cls += " sel";
+    return '<button class="' + cls + '" data-opt="' + i + '"' + (checked ? " disabled" : "") + ">" +
+      '<span class="k">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></button>";
+  }).join("");
+
+  const fb = checked
+    ? '<div class="fb ' + (picked === q.a ? "ok" : "no") + '"><b>' + (picked === q.a ? "Correct" : "Not quite") + "</b>" + esc(q.e) + "</div>"
+    : "";
+
+  const canNext = checked || picked !== undefined;
+
+  app.innerHTML = '<div class="wrap">' +
+    '<button class="btn soft" style="min-height:40px;padding:8px 14px;font-size:13px;margin-bottom:16px" data-quit="1">' + icon("back") + " Leave quiz</button>" +
+    '<div class="qbar"><span class="cnt">' + (z.idx + 1) + " / " + z.ids.length + '</span><span class="track"><i style="width:' + pct(z.idx + 1, z.ids.length) + '%"></i></span></div>' +
+    '<div class="qtag">' + (z.mode === "exam" ? "Full exam" : esc(topic.title)) + "</div>" +
+    '<div class="qtext">' + esc(q.q) + "</div>" +
+    '<div class="opts">' + opts + "</div>" +
+    fb +
+    '<div class="btn-row">' +
+      (z.idx > 0 ? '<button class="btn soft" data-prev="1">' + icon("back") + " Back</button>" : "") +
+      (isLast
+        ? '<button class="btn" data-submit="1"' + (canNext ? "" : " disabled") + ">Finish and see the result</button>"
+        : '<button class="btn" data-next="1"' + (canNext ? "" : " disabled") + ">Next " + icon("arrow") + "</button>") +
+    "</div>" +
+  "</div>";
+}
+
+function answer(i) {
+  const z = state.quiz;
+  const q = BANK.find((x) => x.id === z.ids[z.idx]);
+  if (z.mode === "topic" && z.checked[q.id]) return;
+  z.answers[q.id] = i;
+  if (z.mode === "topic") z.checked[q.id] = true;
+  persistExam();
+  render();
+}
+
+function nextQ() {
+  const z = state.quiz;
+  if (z.idx < z.ids.length - 1) { z.idx++; persistExam(); render(); }
+}
+function prevQ() {
+  const z = state.quiz;
+  if (z.idx > 0) { z.idx--; persistExam(); render(); }
+}
+
+function submitQuiz() {
+  const z = state.quiz;
+  let correct = 0;
+  z.ids.forEach((id) => {
+    const q = BANK.find((x) => x.id === id);
+    if (z.answers[id] === q.a) correct++;
+  });
+  const score = pct(correct, z.ids.length);
+  if (z.mode === "exam") {
+    store.examBest = Math.max(store.examBest || 0, score);
+    store.exam = null;
+    store.certScore = Math.max(store.certScore || 0, score);
+  } else {
+    store.topicBest[z.topic] = Math.max(store.topicBest[z.topic] || 0, score);
+  }
+  save();
+  state.quiz = Object.assign({}, z, { result: { correct: correct, total: z.ids.length, score: score } });
+  state.view = "result";
+  render();
+}
+
+/* ---------------- results ---------------- */
+function viewResult() {
+  const z = state.quiz;
+  const r = z.result;
+  const pass = r.score >= PASS;
+  const R = 58, C = 2 * Math.PI * R;
+  const dash = (r.score / 100) * C;
+
+  const wrong = z.ids.filter((id) => {
+    const q = BANK.find((x) => x.id === id);
+    return z.answers[id] !== q.a;
+  });
+
+  const review = wrong.map((id) => {
+    const q = BANK.find((x) => x.id === id);
+    const picked = z.answers[id];
+    return '<div class="rev">' +
+      '<div class="q">' + esc(q.q) + "</div>" +
+      '<div class="line bad"><span class="lb">You</span><span class="vv">' + (picked === undefined ? "No answer" : esc(q.o[picked])) + "</span></div>" +
+      '<div class="line good"><span class="lb">Correct</span><span class="vv">' + esc(q.o[q.a]) + "</span></div>" +
+      '<div class="exp">' + esc(q.e) + "</div>" +
+    "</div>";
+  }).join("");
+
+  const title = z.mode === "exam" ? (pass ? "Passed" : "Not passed yet") : (pass ? "Topic passed" : "Keep going");
+  const sub = z.mode === "exam"
+    ? (pass ? "You scored " + r.score + "% — the pass mark is " + PASS + "%. Your certificate is unlocked." : "You scored " + r.score + "%. You need " + PASS + "% to pass. Review the answers below and try again.")
+    : "You scored " + r.score + "% on " + esc(topicOf(z.topic).title) + ".";
+
+  app.innerHTML = '<div class="wrap">' +
+    '<div class="score-hero">' +
+      '<div class="ring"><svg width="132" height="132"><circle cx="66" cy="66" r="' + R + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle cx="66" cy="66" r="' + R + '" fill="none" stroke="' + (pass ? "#34D399" : "#38BDF8") + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + dash + " " + C + '"/></svg><div class="val">' + r.score + "%</div></div>" +
+      "<h2>" + title + "</h2><p>" + sub + "</p>" +
+    "</div>" +
+    '<div class="panel" style="text-align:center;margin-bottom:18px"><b style="font-size:15px">' + r.correct + " of " + r.total + " correct</b>" +
+      '<div style="font-size:13px;color:var(--muted);margin-top:2px">' + (z.mode === "exam" ? "Full exam" : "Topic quiz") + "</div></div>" +
+    (wrong.length ? '<div class="shead"><h2>Review · ' + wrong.length + " wrong</h2><span>with the explanation</span></div>" + review : '<div class="panel" style="text-align:center;color:var(--ok);font-weight:700">No wrong answers.</div>') +
+    '<div class="btn-row">' +
+      (z.mode === "exam"
+        ? '<button class="btn" data-exam="1">Take the exam again</button>'
+        : '<button class="btn" data-quiztopic="' + z.topic + '">Retry this topic</button><button class="btn ghost" data-lesson="' + z.topic + '">Read the lesson</button>') +
+      (pass && z.mode === "exam" ? '<button class="btn" data-nav="cert">Get the certificate</button>' : "") +
+      '<button class="btn ghost" data-nav="quiz">All quizzes</button>' +
+    "</div>" +
+  "</div>";
+}
+
+/* ---------------- certificate ---------------- */
+function drawCertificate(name, score, dateStr) {
+  const W = 1600, H = 1120;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#070E1A"); bg.addColorStop(0.55, "#0E1A2E"); bg.addColorStop(1, "#060C16");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  // soft glow
+  const glow = g.createRadialGradient(W * 0.5, 0, 0, W * 0.5, 0, W * 0.8);
+  glow.addColorStop(0, "rgba(56,189,248,0.16)"); glow.addColorStop(1, "rgba(56,189,248,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+  // borders
+  g.strokeStyle = "rgba(56,189,248,0.55)"; g.lineWidth = 3;
+  g.strokeRect(46, 46, W - 92, H - 92);
+  g.strokeStyle = "rgba(255,255,255,0.12)"; g.lineWidth = 1;
+  g.strokeRect(62, 62, W - 124, H - 124);
+
+  // corner marks
+  g.strokeStyle = "#38BDF8"; g.lineWidth = 4;
+  const m = 46, len = 44;
+  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach((p) => {
+    g.beginPath();
+    g.moveTo(p[0] + p[2] * len, p[1]);
+    g.lineTo(p[0], p[1]);
+    g.lineTo(p[0], p[1] + p[3] * len);
+    g.stroke();
+  });
+
+  g.textAlign = "center";
+  const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+  g.fillStyle = "#38BDF8";
+  g.font = "700 22px " + SANS;
+  g.fillText("C E R T I F I C A T E   O F   C O M P L E T I O N", W / 2, 200);
+
+  g.fillStyle = "#F2F7FF";
+  g.font = "800 66px " + SANS;
+  g.fillText("Network Design and Security", W / 2, 300);
+
+  g.fillStyle = "#93A6C0";
+  g.font = "400 26px " + SANS;
+  g.fillText("This certifies that", W / 2, 372);
+
+  g.fillStyle = "#38BDF8";
+  g.font = "800 84px " + SANS;
+  g.fillText(name, W / 2, 486);
+
+  g.strokeStyle = "rgba(56,189,248,0.45)"; g.lineWidth = 2;
+  const nw = Math.min(g.measureText(name).width + 90, W - 300);
+  g.beginPath(); g.moveTo(W / 2 - nw / 2, 522); g.lineTo(W / 2 + nw / 2, 522); g.stroke();
+
+  g.fillStyle = "#D4DFEE";
+  g.font = "400 28px " + SANS;
+  g.fillText("has completed the two-day course held on 23–24 December 2026", W / 2, 596);
+  g.fillText("Wednesday & Thursday · 10:00 AM – 12:00 PM", W / 2, 640);
+
+  g.fillStyle = "#F2F7FF";
+  g.font = "700 32px " + SANS;
+  g.fillText("Final assessment: " + score + "%  ·  Pass mark 70%", W / 2, 716);
+
+  // divider
+  g.strokeStyle = "rgba(255,255,255,0.12)"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(160, 800); g.lineTo(W - 160, 800); g.stroke();
+
+  g.fillStyle = "#F2F7FF";
+  g.font = "700 32px " + SANS;
+  g.fillText("Akram Ashraf", W / 2 - 330, 880);
+  g.fillStyle = "#93A6C0";
+  g.font = "400 22px " + SANS;
+  g.fillText("Senior Network Engineer", W / 2 - 330, 914);
+  g.strokeStyle = "rgba(56,189,248,0.35)"; g.beginPath(); g.moveTo(W / 2 - 490, 856); g.lineTo(W / 2 - 170, 856); g.stroke();
+
+  g.fillStyle = "#F2F7FF";
+  g.font = "700 32px " + SANS;
+  g.fillText(dateStr, W / 2 + 330, 880);
+  g.fillStyle = "#93A6C0";
+  g.font = "400 22px " + SANS;
+  g.fillText("Date of issue", W / 2 + 330, 914);
+  g.strokeStyle = "rgba(56,189,248,0.35)"; g.beginPath(); g.moveTo(W / 2 + 170, 856); g.lineTo(W / 2 + 490, 856); g.stroke();
+
+  g.fillStyle = "rgba(147,166,192,0.75)";
+  g.font = "400 19px " + SANS;
+  g.fillText("Network Design · VLANs and Subnetting · Switching and Routing · Troubleshooting · Network Security", W / 2, 990);
+  g.fillText("NAC · Network Monitoring · ACI and Data Center · Firewall", W / 2, 1018);
+
+  return c;
+}
+
+function viewCert() {
+  const unlocked = (store.examBest || 0) >= PASS;
+  if (!unlocked) {
+    app.innerHTML = '<div class="wrap"><div class="eyebrow">Certificate</div>' +
+      '<div class="panel locked">' +
+        '<div class="ic">' + icon("lock") + "</div>" +
+        "<h2>Locked for now</h2>" +
+        "<p>Pass the full exam with " + PASS + "% or more and the certificate unlocks. Your best score so far is " + (store.examBest || 0) + "%.</p>" +
+        '<div class="btn-row" style="justify-content:center"><button class="btn" data-exam="1">Take the exam</button><button class="btn ghost" data-nav="lessons">Read the lessons</button></div>' +
+      "</div>" +
+      '<div class="shead"><h2>What it contains</h2></div>' +
+      '<div class="panel" style="font-size:14.5px;color:#D4DFEE;line-height:1.7">Your name, the course name, the course dates, the instructor, your final score and the date of issue. It downloads as a PNG image and prints on A4 landscape.</div>' +
+    "</div>";
+    return;
+  }
+
+  app.innerHTML = '<div class="wrap">' +
+    '<div class="eyebrow">Certificate</div>' +
+    '<h1 class="hero" style="font-size:clamp(26px,6.4vw,40px);margin-bottom:10px">Your certificate</h1>' +
+    '<p class="lede" style="margin-bottom:18px">Type your name exactly as you want it printed, then generate the certificate.</p>' +
+    '<div class="panel cert-form">' +
+      '<label for="nm">Full name</label>' +
+      '<input id="nm" type="text" placeholder="Your name" value="' + esc(store.name || "") + '" autocomplete="name">' +
+      '<div class="btn-row"><button class="btn block" data-gen="1">Generate certificate</button></div>' +
+      '<div style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center">Best exam score ' + (store.examBest || 0) + "% · " + (store.certScore || store.examBest || 0) + "% shown on the certificate</div>" +
+    "</div>" +
+    (state.certImg
+      ? '<div class="cert-wrap"><img id="certImg" src="' + state.certImg + '" alt="Certificate of completion"></div>' +
+        '<div class="btn-row"><button class="btn" data-dl="1">' + icon("download") + ' Download PNG</button><button class="btn ghost" data-print="1">' + icon("print") + ' Print</button></div>' +
+        '<div style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center">On a phone you can also long-press the image and save it.</div>'
+      : "") +
+  "</div>";
+}
+
+function generateCert() {
+  const input = document.getElementById("nm");
+  const name = (input ? input.value : "").trim();
+  if (name.length < 2) { toast("Type your name first"); if (input) input.focus(); return; }
+  store.name = name;
+  const score = store.certScore || store.examBest || 0;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  store.issued = dateStr;
+  save();
+  const canvas = drawCertificate(name, score, dateStr);
+  state.certImg = canvas.toDataURL("image/png");
+  viewCert();
+  const img = document.getElementById("certImg");
+  if (img) img.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function downloadCert() {
+  const img = document.getElementById("certImg");
+  if (!img) return;
+  const a = document.createElement("a");
+  a.href = img.src;
+  a.download = "network-design-and-security-certificate.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("Saved as PNG");
+}
+
+function printCert() {
+  const img = document.getElementById("certImg");
+  if (!img) return;
+  document.getElementById("printArea").innerHTML = '<img src="' + img.src + '" alt="">';
+  setTimeout(() => window.print(), 120);
+}
+
+/* ---------------- router ---------------- */
+function go(view) {
+  state.view = view;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  topbar();
+  tabs();
+  if (state.view === "home") viewHome();
+  else if (state.view === "lessons") viewLessons();
+  else if (state.view === "lesson") viewLesson();
+  else if (state.view === "quiz") viewQuizMenu();
+  else if (state.view === "quizrun") viewQuestion();
+  else if (state.view === "result") viewResult();
+  else if (state.view === "cert") viewCert();
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-nav],[data-lesson],[data-read],[data-quiztopic],[data-exam],[data-resume],[data-drop],[data-opt],[data-next],[data-prev],[data-submit],[data-quit],[data-gen],[data-dl],[data-print]");
+  if (!t) return;
+  const d = t.dataset;
+
+  if (d.nav) return go(d.nav);
+  if (d.lesson) { state.lessonId = d.lesson; state.view = "lesson"; render(); window.scrollTo(0, 0); return; }
+  if (d.read) {
+    const id = d.read;
+    if (store.read.indexOf(id) > -1) store.read = store.read.filter((x) => x !== id);
+    else store.read.push(id);
+    save(); render();
+    if (store.read.indexOf(id) > -1) toast("Lesson marked as read");
+    return;
+  }
+  if (d.quiztopic) return startTopic(d.quiztopic);
+  if (d.exam) return startExam();
+  if (d.resume) return resumeExam();
+  if (d.drop) { store.exam = null; save(); startExam(); return; }
+  if (d.opt) return answer(parseInt(d.opt, 10));
+  if (d.next) return nextQ();
+  if (d.prev) return prevQ();
+  if (d.submit) return submitQuiz();
+  if (d.quit) { state.quiz = null; return go("quiz"); }
+  if (d.gen) return generateCert();
+  if (d.dl) return downloadCert();
+  if (d.print) return printCert();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "quizrun") return;
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3 };
+  if (map[e.key] !== undefined) answer(map[e.key]);
+  if (e.key === "Enter") {
+    const z = state.quiz;
+    if (z.idx === z.ids.length - 1) submitQuiz(); else nextQ();
+  }
+});
+
+/* ---------------- self test ---------------- */
+function selfTest() {
+  const out = [];
+  const ok = (cond, msg) => out.push((cond ? "PASS " : "FAIL ") + msg);
+  ok(LESSONS.length === 9, "9 lessons: " + LESSONS.length);
+  ok(BANK.length === 45, "45 questions: " + BANK.length);
+  LESSONS.forEach((l) => {
+    const qs = byTopic(l.id);
+    ok(qs.length >= 5, "topic " + l.id + " has " + qs.length + " questions");
+    ok(l.sections.length >= 5 && l.points.length >= 5 && l.terms.length >= 4, "lesson " + l.id + " depth");
+  });
+  BANK.forEach((q) => {
+    ok(q.o.length === 4, "q " + q.id + " 4 options");
+    ok(typeof q.a === "number" && q.a >= 0 && q.a < 4, "q " + q.id + " answer index");
+    ok(q.e && q.e.length > 40, "q " + q.id + " explanation");
+    ok(new Set(q.o).size === 4, "q " + q.id + " distinct options");
+  });
+  const ids = new Set(BANK.map((q) => q.id));
+  ok(ids.size === BANK.length, "unique question ids");
+  const exam = examIds();
+  ok(exam.length === 20, "exam draws 20");
+  ok(new Set(exam).size === 20, "exam questions unique");
+  const covered = LESSONS.filter((l) => exam.some((id) => BANK.find((q) => q.id === id).t === l.id));
+  ok(covered.length === 9, "exam covers all 9 topics: " + covered.length);
+  const fails = out.filter((l) => l.startsWith("FAIL"));
+  return { total: out.length, fails: fails, all: out };
+}
+
+window.__selfTest = selfTest;
+
+/* ---------------- boot ---------------- */
+const QP = new URLSearchParams(location.search);
+if (QP.get("t") === "1") { store.examBest = 88; store.certScore = 88; store.name = "Ahmed Yasser"; store.read = ["design", "vlans", "switching"]; store.topicBest = { design: 80, vlans: 60 }; }
+if (QP.get("v")) {
+  state.view = QP.get("v");
+  if (QP.get("id")) state.lessonId = QP.get("id");
+  if (state.view === "quizrun") {
+    const ids = byTopic(QP.get("topic") || "vlans").map((q) => q.id);
+    state.quiz = { mode: "topic", topic: QP.get("topic") || "vlans", ids: ids, idx: 0, answers: {}, checked: {} };
+  }
+  if (state.view === "result") {
+    const ids = byTopic("vlans").map((q) => q.id);
+    const answers = {}; answers[ids[0]] = 2; answers[ids[1]] = 0; answers[ids[2]] = 1; answers[ids[3]] = 3; answers[ids[4]] = 0;
+    let c = 0; ids.forEach((id) => { const q = BANK.find((x) => x.id === id); if (answers[id] === q.a) c++; });
+    state.quiz = { mode: "topic", topic: "vlans", ids: ids, idx: 0, answers: answers, checked: {}, result: { correct: c, total: 5, score: pct(c, 5) } };
+  }
+}
+
+render();
+if (QP.get("gen") === "1" && state.view === "cert") setTimeout(generateCert, 60);
+
+if (location.search.indexOf("selftest") > -1) {
+  const r = selfTest();
+  const pre = document.createElement("pre");
+  pre.id = "selftest";
+  pre.textContent = "TOTAL " + r.total + "\nFAILS " + r.fails.length + "\n" + r.all.join("\n");
+  document.body.appendChild(pre);
+}
+</script>
+</body>
+</html>
