@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#070E1A">
 <meta name="description" content="Network Design and Security — two-day course, 23–24 December, 9 topics, 45-question bank, final exam and certificate. Instructor Akram Ashraf.">
 <title>Network Design and Security — Course, Quiz and Certificate</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Network Design and Security - course, quiz and certificate">
+<meta property="og:description" content="Two days, nine topics, 45 questions and a certificate. Instructor Akram Ashraf.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070E1A'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -653,6 +656,7 @@ function viewHome() {
         '<button class="btn" data-nav="lessons">Start the lessons</button>' +
         '<button class="btn ghost" data-nav="quiz">Take the exam</button>' +
       "</div>" +
+      '<div style="text-align:center;margin-top:12px"><button class="btn ghost" style="min-height:36px;padding:7px 12px;font-size:12.5px" data-reset="1">' + (state.resetArmed ? "Tap again to erase all progress" : "Reset my progress") + "</button></div>" +
     "</div>" +
     '<div class="shead"><h2>How the two days run</h2></div>' +
     '<div class="panel" style="font-size:14.5px;color:#D4DFEE;line-height:1.65">' +
@@ -1102,7 +1106,7 @@ function render() {
 
 /* ---------------- events ---------------- */
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-nav],[data-lesson],[data-read],[data-quiztopic],[data-exam],[data-resume],[data-drop],[data-opt],[data-next],[data-prev],[data-submit],[data-quit],[data-gen],[data-dl],[data-print]");
+  const t = e.target.closest("[data-nav],[data-lesson],[data-read],[data-quiztopic],[data-exam],[data-resume],[data-drop],[data-opt],[data-next],[data-prev],[data-submit],[data-quit],[data-gen],[data-dl],[data-print],[data-reset]");
   if (!t) return;
   const d = t.dataset;
 
@@ -1125,6 +1129,19 @@ document.addEventListener("click", (e) => {
   if (d.prev) return prevQ();
   if (d.submit) return submitQuiz();
   if (d.quit) { state.quiz = null; return go("quiz"); }
+  if (d.reset) {
+    if (state.resetArmed) {
+      store = Object.assign({}, DEFAULT);
+      state.resetArmed = false;
+      state.certImg = null;
+      save(); render(); toast("Progress reset");
+    } else {
+      state.resetArmed = true;
+      render();
+      setTimeout(() => { state.resetArmed = false; if (state.view === "home") render(); }, 4000);
+    }
+    return;
+  }
   if (d.gen) return generateCert();
   if (d.dl) return downloadCert();
   if (d.print) return printCert();
